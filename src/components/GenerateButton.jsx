@@ -13,7 +13,7 @@ export default function GenerateButton() {
 
     try {
       const response = await axios.post(
-        "http://localhost:4001/api/media/generate-video"
+        "https://promo-video-genretor.onrender.com/generate-video"
       );
       setVideoPath(response.data.video);
       setStatusMessage("✅ Video generated successfully!");
@@ -87,12 +87,12 @@ export default function GenerateButton() {
           <video
             controls
             className="w-full max-w-lg rounded-lg shadow-md mx-auto"
-            src={`http://localhost:4001/${videoPath}`}
+            src={`https://promo-video-genretor.onrender.com/${videoPath}`}
           />
 
           <div className="mt-4">
             <a
-              href={`http://localhost:4001/${videoPath}`}
+              href={`https://promo-video-genretor.onrender.com/${videoPath}`}
               download
               className="inline-block px-5 py-2.5 text-white font-semibold bg-blue-600 hover:bg-blue-700 transition rounded-md shadow"
             >

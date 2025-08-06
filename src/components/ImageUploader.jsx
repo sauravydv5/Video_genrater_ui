@@ -21,14 +21,16 @@ export default function ImageUploader() {
       formData.append("image", image);
 
       const response = await axios.post(
-        "http://localhost:4001/api/media/upload",
+        "https://promo-video-genretor.onrender.com/upload",
         formData
       );
 
       const finalPath = response.data?.path || null;
 
       if (finalPath) {
-        setPreviewPath(`http://localhost:4001/${finalPath}`);
+        setPreviewPath(
+          `https://promo-video-genretor.onrender.com/${finalPath}`
+        );
         setStatusMessage("✅ Image uploaded and inserted successfully!");
       } else {
         throw new Error("Invalid response path");
